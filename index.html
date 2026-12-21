@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turminha Divertida — Aprender Brincando</title>
+<meta name="description" content="Aplicativo infantil educativo: números, cores, formas, letras, animais, músicas, desenho, memória e quiz com voz.">
+<meta name="theme-color" content="#1e9be0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--azul:#1e9be0;--amarelo:#ffc61a;--verde:#35c759;--vermelho:#ff4b3e;--laranja:#ff8a1e;--roxo:#7b4fd3;--texto:#173a5e}
+body{margin:0;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded",system-ui,sans-serif;color:var(--texto);background:linear-gradient(180deg,#bdeaff 0,#e8f9ff 34%,#fff7d6 100%);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 3px 14px rgba(23,58,94,.14)}
+.logo{font-size:21px;font-weight:900;line-height:1.05;color:var(--azul)}
+.logo span{color:var(--laranja)}
+.espaco{flex:1}
+.pilula{background:#fff3c4;border:3px solid var(--amarelo);border-radius:999px;padding:6px 12px;font-size:18px;font-weight:900}
+.icone-topo{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #cfeeff;font-size:22px;display:grid;place-items:center}
+main{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+.tela{display:none;animation:entra .25s ease}
+.tela.ativa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{text-align:center;background:rgba(255,255,255,.78);border:4px solid #fff;border-radius:34px;padding:16px 12px 8px;box-shadow:0 10px 30px rgba(23,58,94,.14)}
+.hero h1{margin:4px 0 2px;font-size:34px;line-height:1.05}
+.hero p{margin:4px 0 10px;font-size:19px;font-weight:700}
+.mascote{width:min(250px,68vw);height:auto}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:430px){.grade{grid-template-columns:repeat(2,1fr)}}
+.cartao{border-radius:28px;padding:16px 8px 13px;color:#fff;font-size:19px;font-weight:900;box-shadow:0 7px 0 rgba(0,0,0,.16),0 14px 24px rgba(23,58,94,.16);transition:transform .12s}
+.cartao:active{transform:scale(.95)}
+.cartao svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.c-azul{background:linear-gradient(160deg,#35b6ff,#1479c9)}.c-amarelo{background:linear-gradient(160deg,#ffd23e,#f5a400)}
+.c-verde{background:linear-gradient(160deg,#4fe07a,#18a84b)}.c-vermelho{background:linear-gradient(160deg,#ff7a5c,#f02f22)}
+.c-laranja{background:linear-gradient(160deg,#ffb03a,#f06f00)}.c-roxo{background:linear-gradient(160deg,#a678ff,#6536c4)}
+.c-ciano{background:linear-gradient(160deg,#2ee6d6,#079e9e)}.c-marrom{background:linear-gradient(160deg,#d99a55,#9c5a1e)}
+.c-azulescuro{background:linear-gradient(160deg,#4f7cff,#2447b8)}
+.instalar{display:block;width:100%;margin-top:18px;background:linear-gradient(160deg,#ffd23e,#ffb400);color:#5c3a00;font-size:22px;font-weight:900;border-radius:999px;padding:16px;box-shadow:0 7px 0 #d98e00}
+.voltar{background:#fff;border:3px solid #cfeeff;border-radius:999px;padding:10px 18px;font-size:18px;font-weight:900;color:var(--texto)}
+h2.titulo{font-size:32px;margin:12px 0 4px;text-align:center}
+.sub{text-align:center;font-size:18px;font-weight:700;margin:0 0 14px}
+.painel{background:rgba(255,255,255,.9);border-radius:30px;padding:18px;box-shadow:0 10px 26px rgba(23,58,94,.13);text-align:center}
+.grande{font-size:92px;font-weight:900;line-height:1}
+.objetos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:54px;margin:12px 0}
+.objetos svg{width:46px;height:46px}
+.fileira{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.botao{border-radius:999px;padding:14px 22px;font-size:20px;font-weight:900;color:#fff;background:var(--azul);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.botao:active{transform:scale(.96)}
+.b-verde{background:var(--verde)}.b-vermelho{background:var(--vermelho)}.b-amarelo{background:var(--amarelo);color:#5c3a00}.b-laranja{background:var(--laranja)}
+.grade-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+@media(max-width:430px){.grade-mini{grid-template-columns:repeat(4,1fr)}}
+.num{background:#fff;border:4px solid #cfeeff;border-radius:20px;font-size:28px;font-weight:900;padding:12px 0;color:var(--texto)}
+.num.sel{background:var(--amarelo);border-color:#f5a400}
+.cores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cor{height:112px;border-radius:26px;color:#fff;font-size:21px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.35);box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.cor:active{transform:scale(.95)}
+.formas,.animais{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:430px){.formas,.animais{grid-template-columns:repeat(2,1fr)}}
+.item{background:#fff;border:4px solid #e3f3ff;border-radius:26px;padding:14px 6px;font-size:20px;font-weight:900;color:var(--texto)}
+.item:active{transform:scale(.95)}
+.item svg{width:76px;height:76px}
+.item .emoji{font-size:64px;line-height:1.15;display:block}
+.letras{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:430px){.letras{grid-template-columns:repeat(4,1fr)}}
+.letra{border-radius:20px;padding:12px 0;font-size:30px;font-weight:900;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.letra.vogal{outline:4px solid var(--amarelo);outline-offset:-4px}
+.musica{background:#fff;border:4px solid #e3f3ff;border-radius:26px;padding:16px;margin-bottom:12px;text-align:left}
+.musica h3{margin:0 0 6px;font-size:23px}
+.musica p{margin:0 0 10px;font-size:18px;line-height:1.55;white-space:pre-line}
+canvas#quadro{width:100%;height:52vh;background:#fff;border:5px solid #cfeeff;border-radius:26px;touch-action:none}
+.paleta{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.tinta{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.tinta.sel{outline:4px solid var(--texto)}
+.memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.carta{aspect-ratio:.82;border-radius:20px;font-size:46px;background:linear-gradient(160deg,#35b6ff,#1479c9);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.carta.aberta{background:#fff;border:4px solid var(--amarelo)}
+.carta.certa{background:#d9ffe2;border:4px solid var(--verde)}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opcao{background:#fff;border:4px solid #cfeeff;border-radius:24px;padding:18px 8px;font-size:24px;font-weight:900;color:var(--texto)}
+.opcao.certa{background:#d9ffe2;border-color:var(--verde)}
+.opcao.errada{background:#ffe0dc;border-color:var(--vermelho)}
+.modal{position:fixed;inset:0;background:rgba(23,58,94,.55);display:none;place-items:center;z-index:50;padding:16px}
+.modal.aberto{display:grid}
+.caixa{background:#fff;border-radius:30px;padding:22px;width:min(430px,100%);max-height:88vh;overflow:auto;text-align:center}
+.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tecla{background:#eef8ff;border-radius:18px;padding:16px 0;font-size:26px;font-weight:900;color:var(--texto)}
+.pontos{font-size:34px;letter-spacing:8px;min-height:44px}
+.linha{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:2px dashed #d9efff;font-size:18px;font-weight:700;text-align:left}
+input[type=text]{width:100%;padding:13px;border:3px solid #cfeeff;border-radius:16px;font-size:18px;font-family:inherit}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(23,58,94,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;font-size:13px;font-weight:900;color:var(--texto);display:grid;place-items:center;gap:2px}
+nav svg{width:30px;height:30px}
+.estrela-voa{position:fixed;font-size:38px;z-index:60;pointer-events:none;animation:voa 1.1s ease forwards}
+@keyframes voa{to{transform:translateY(-150px) rotate(160deg);opacity:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Turminha<br><span>Divertida</span></div>
+  <div class="espaco"></div>
+  <div class="pilula" id="estrelas">⭐ 0</div>
+  <button class="icone-topo" id="btnSom" aria-label="Som ligado ou desligado">🔊</button>
+  <button class="icone-topo" id="btnPais" aria-label="Área dos pais">🔒</button>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="modal" id="modal"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const padrao={estrelas:0,som:true,pin:"1234",usoHoje:0,usoTotal:0,dia:new Date().toDateString(),stats:{numeros:0,cores:0,formas:0,letras:0,animais:0,musicas:0,desenho:0,memoria:0,quiz:0}};
+let S;
+try{S=Object.assign({},padrao,JSON.parse(localStorage.getItem("turminha-divertida")||"{}"));S.stats=Object.assign({},padrao.stats,S.stats||{})}catch(e){S=JSON.parse(JSON.stringify(padrao))}
+if(S.dia!==new Date().toDateString()){S.dia=new Date().toDateString();S.usoHoje=0}
+function salvar(){try{localStorage.setItem("turminha-divertida",JSON.stringify(S))}catch(e){}}
+setInterval(()=>{S.usoHoje+=10;S.usoTotal+=10;salvar()},10000);
+function falar(t,devagar){if(!S.som||!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=devagar?.82:.95;u.pitch=1.12;const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function somBotao(){if(!S.som)return;try{const c=somBotao.c||(somBotao.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.2)}catch(e){}}
+function ganhar(n,msg){S.estrelas+=n;salvar();$("#estrelas").textContent="⭐ "+S.estrelas;for(let i=0;i<Math.min(n,8);i++){const e=document.createElement("div");e.className="estrela-voa";e.textContent="⭐";e.style.left=(15+Math.random()*70)+"vw";e.style.top="70vh";document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}if(msg)falar(msg)}
+function contar(k){S.stats[k]=(S.stats[k]||0)+1;salvar()}
+const estrelaSVG='<svg viewBox="0 0 100 100"><path d="M50 5 L62 38 L97 38 L69 59 L80 93 L50 72 L20 93 L31 59 L3 38 L38 38Z" fill="#ffc61a" stroke="#f5a400" stroke-width="5" stroke-linejoin="round"/></svg>';
+const mascoteSVG=`<svg class="mascote" viewBox="0 0 300 250" role="img" aria-label="Mascote coruja">
+<ellipse cx="150" cy="235" rx="95" ry="12" fill="#bdeaff"/>
+<path d="M70 70 Q150 5 230 70 L225 175 Q150 235 75 175Z" fill="#1e9be0"/>
+<path d="M78 58 L55 18 L105 42Z" fill="#1479c9"/><path d="M222 58 L245 18 L195 42Z" fill="#1479c9"/>
+<ellipse cx="150" cy="160" rx="58" ry="52" fill="#fff3c4"/>
+<circle cx="112" cy="100" r="34" fill="#fff"/><circle cx="188" cy="100" r="34" fill="#fff"/>
+<circle cx="112" cy="102" r="15" fill="#173a5e"/><circle cx="188" cy="102" r="15" fill="#173a5e"/>
+<circle cx="117" cy="96" r="5" fill="#fff"/><circle cx="193" cy="96" r="5" fill="#fff"/>
+<path d="M132 128 L168 128 L150 150Z" fill="#ff8a1e"/>
+<path d="M72 130 Q25 150 48 195 Q78 180 84 150Z" fill="#35c759"/>
+<path d="M228 130 Q275 105 262 62 Q232 82 222 112Z" fill="#35c759"/>
+<path d="M105 28 Q150 -8 195 28 L185 48 Q150 28 115 48Z" fill="#ffc61a"/>
+<circle cx="112" cy="160" r="9" fill="#ff4b3e"/><circle cx="150" cy="172" r="9" fill="#ffc61a"/><circle cx="188" cy="160" r="9" fill="#35c759"/>
+<path d="M118 222 L108 238 M132 224 L128 238 M168 224 L172 238 M182 222 L192 238" stroke="#ff8a1e" stroke-width="7" stroke-linecap="round"/>
+</svg>`;
+const icones={
+numeros:'<svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="18" fill="#fff"/><text x="50" y="68" font-size="52" font-weight="900" text-anchor="middle" fill="#1479c9">123</text></svg>',
+cores:'<svg viewBox="0 0 100 100"><circle cx="35" cy="35" r="24" fill="#ff4b3e"/><circle cx="66" cy="35" r="24" fill="#ffc61a" opacity=".92"/><circle cx="50" cy="64" r="24" fill="#35c759" opacity=".92"/></svg>',
+formas:'<svg viewBox="0 0 100 100"><circle cx="30" cy="32" r="20" fill="#fff"/><rect x="56" y="14" width="36" height="36" rx="6" fill="#ffc61a"/><path d="M28 88 L50 54 L72 88Z" fill="#ff4b3e"/></svg>',
+letras:'<svg viewBox="0 0 100 100"><text x="50" y="72" font-size="66" font-weight="900" text-anchor="middle" fill="#fff">Aa</text></svg>',
+animais:'<svg viewBox="0 0 100 100"><circle cx="28" cy="28" r="15" fill="#fff"/><circle cx="72" cy="28" r="15" fill="#fff"/><circle cx="50" cy="56" r="34" fill="#fff"/><circle cx="38" cy="50" r="5" fill="#173a5e"/><circle cx="62" cy="50" r="5" fill="#173a5e"/><ellipse cx="50" cy="66" rx="11" ry="8" fill="#ff8a1e"/></svg>',
+musicas:'<svg viewBox="0 0 100 100"><path d="M38 78 V26 L78 16 V66" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="80" rx="15" ry="11" fill="#ffc61a"/><ellipse cx="68" cy="68" rx="15" ry="11" fill="#fff"/></svg>',
+desenhar:'<svg viewBox="0 0 100 100"><path d="M18 82 L28 50 L70 10 L90 30 L48 72Z" fill="#ffc61a"/><path d="M70 10 L82 22 L62 42 L50 30Z" fill="#ff4b3e"/><path d="M18 82 L34 78 L24 66Z" fill="#173a5e"/></svg>',
+memoria:'<svg viewBox="0 0 100 100"><rect x="10" y="18" width="38" height="56" rx="9" fill="#fff" transform="rotate(-8 29 46)"/><rect x="52" y="18" width="38" height="56" rx="9" fill="#ffc61a" transform="rotate(8 71 46)"/><text x="71" y="58" font-size="34" font-weight="900" text-anchor="middle" fill="#173a5e">?</text></svg>',
+quiz:'<svg viewBox="0 0 100 100"><path d="M50 5 L62 38 L97 38 L69 59 L80 93 L50 72 L20 93 L31 59 L3 38 L38 38Z" fill="#ffc61a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><text x="50" y="62" font-size="38" font-weight="900" text-anchor="middle" fill="#173a5e">?</text></svg>',
+inicio:'<svg viewBox="0 0 100 100"><path d="M14 52 L50 16 L86 52 L76 52 L76 86 L24 86 L24 52Z" fill="#1e9be0"/></svg>'};
+const atividades=[
+["numeros","Números","c-azul"],["cores","Cores","c-amarelo"],["formas","Formas","c-verde"],
+["letras","Letras","c-vermelho"],["animais","Animais","c-laranja"],["musicas","Músicas","c-roxo"],
+["desenhar","Desenhar","c-ciano"],["memoria","Memória","c-marrom"],["quiz","Quiz","c-azulescuro"]];
+let telaAtual="inicio";
+function cab(titulo,sub){return `<button class="voltar" onclick="ir('inicio')">⬅ Voltar</button><h2 class="titulo">${titulo}</h2><p class="sub">${sub}</p>`}
+function ir(t){telaAtual=t;somBotao();render();window.scrollTo(0,0)}
+const nomesNum=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove","vinte"];
+let numSel=5;
+function telaNumeros(){
+ return cab("🔢 Números","Toque num número e conte as estrelas!")+
+ `<div class="painel"><div class="grande" style="color:var(--azul)">${numSel}</div>
+ <div style="font-size:28px;font-weight:900">${nomesNum[numSel]}</div>
+ <div class="objetos">${estrelaSVG.repeat(numSel)}</div>
+ <div class="fileira"><button class="botao" onclick="mudarNum(-1)">⬅ Antes</button>
+ <button class="botao b-amarelo" onclick="falarNum()">🔊 Ouvir</button>
+ <button class="botao b-verde" onclick="mudarNum(1)">Depois ➡</button></div></div>
+ <div class="grade-mini">${Array.from({length:20},(_,i)=>i+1).map(n=>`<button class="num ${n===numSel?"sel":""}" onclick="numSel=${n};contar('numeros');render();falarNum()">${n}</button>`).join("")}</div>`;
+}
+function mudarNum(d){numSel=Math.min(20,Math.max(1,numSel+d));contar("numeros");render();falarNum()}
+function falarNum(){falar(numSel+". "+nomesNum[numSel]+". Conte comigo: "+Array.from({length:numSel},(_,i)=>nomesNum[i+1]).join(", ")+"!")}
+const listaCores=[["Vermelho","#ff4b3e","vermelho, como a maçã"],["Azul","#1e9be0","azul, como o céu"],["Amarelo","#ffc61a","amarelo, como o sol"],["Verde","#35c759","verde, como a folha"],["Laranja","#ff8a1e","laranja, como a laranja"],["Roxo","#7b4fd3","roxo, como a uva"],["Marrom","#9c5a1e","marrom, como a terra"],["Preto","#263238","preto, como a noite"],["Branco","#ffffff","branco, como a nuvem"],["Cinza","#90a4ae","cinza, como o elefante"]];
+function telaCores(){return cab("🎨 Cores","Toque numa cor para ouvir o nome!")+
+ `<div class="cores">${listaCores.map(c=>`<button class="cor" style="background:${c[1]};${c[0]==="Branco"?"color:#173a5e;border:4px solid #d9efff":""}" onclick="contar('cores');falar('${c[2]}')">${c[0]}</button>`).join("")}</div>`}
+const listaFormas=[
+["Círculo","círculo, redondinho como a bola",'<circle cx="50" cy="50" r="38" fill="#ff4b3e"/>'],
+["Quadrado","quadrado, com quatro lados iguais",'<rect x="14" y="14" width="72" height="72" rx="8" fill="#1e9be0"/>'],
+["Triângulo","triângulo, com três pontas",'<path d="M50 10 L92 86 L8 86Z" fill="#35c759"/>'],
+["Retângulo","retângulo, comprido como uma porta",'<rect x="8" y="26" width="84" height="50" rx="8" fill="#ff8a1e"/>'],
+["Estrela","estrela, que brilha no céu",'<path d="M50 5 L62 38 L97 38 L69 59 L80 93 L50 72 L20 93 L31 59 L3 38 L38 38Z" fill="#ffc61a"/>'],
+["Coração","coração, cheio de amor",'<path d="M50 88 C10 58 8 28 30 16 C44 9 50 22 50 30 C50 22 56 9 70 16 C92 28 90 58 50 88Z" fill="#ff4b3e"/>'],
+["Losango","losango, como a pipa",'<path d="M50 4 L88 50 L50 96 L12 50Z" fill="#7b4fd3"/>'],
+["Oval","oval, como o ovo",'<ellipse cx="50" cy="50" rx="30" ry="42" fill="#2ee6d6"/>']];
+function telaFormas(){return cab("🔷 Formas","Toque numa forma para ouvir!")+
+ `<div class="formas">${listaFormas.map(f=>`<button class="item" onclick="contar('formas');falar('${f[1]}')"><svg viewBox="0 0 100 100">${f[2]}</svg><br>${f[0]}</button>`).join("")}</div>`}
+const alfabeto=[["A","Abelha","🐝"],["B","Bola","⚽"],["C","Casa","🏠"],["D","Dado","🎲"],["E","Elefante","🐘"],["F","Flor","🌻"],["G","Gato","🐱"],["H","Helicóptero","🚁"],["I","Igreja","⛪"],["J","Jacaré","🐊"],["K","Kiwi","🥝"],["L","Leão","🦁"],["M","Maçã","🍎"],["N","Navio","🚢"],["O","Ovo","🥚"],["P","Pato","🦆"],["Q","Queijo","🧀"],["R","Rato","🐭"],["S","Sol","☀️"],["T","Trem","🚂"],["U","Uva","🍇"],["V","Vaca","🐄"],["W","Waffle","🧇"],["X","Xícara","☕"],["Y","Yoga","🧘"],["Z","Zebra","🦓"]];
+let letraSel=0;
+function telaLetras(){const l=alfabeto[letraSel];const vogal="AEIOU".includes(l[0]);
+ return cab("🔤 Letras","As vogais têm borda amarela: A, E, I, O, U!")+
+ `<div class="painel"><div class="grande" style="color:var(--vermelho)">${l[0]} <span style="font-size:58px;color:var(--azul)">${l[0].toLowerCase()}</span></div>
+ <div style="font-size:74px;line-height:1.2">${l[2]}</div>
+ <div style="font-size:32px;font-weight:900">${l[1]}${vogal?" ⭐ vogal":""}</div>
+ <div class="fileira"><button class="botao b-amarelo" onclick="falarLetra()">🔊 Ouvir</button></div></div>
+ <div class="letras" style="margin-top:16px">${alfabeto.map((a,i)=>`<button class="letra ${"AEIOU".includes(a[0])?"vogal":""}" style="background:${["#1e9be0","#35c759","#ff8a1e","#7b4fd3","#ff4b3e"][i%5]}" onclick="letraSel=${i};contar('letras');render();falarLetra()">${a[0]}</button>`).join("")}</div>`}
+function falarLetra(){const l=alfabeto[letraSel];falar("Letra "+l[0]+". "+l[0]+" de "+l[1]+"!")}
+const listaAnimais=[["Cachorro","🐶","au au au"],["Gato","🐱","miau"],["Leão","🦁","grrr, o rei da selva"],["Elefante","🐘","o maior animal da terra"],["Macaco","🐵","uh uh ah ah"],["Pato","🦆","quá quá"],["Vaca","🐄","muuu"],["Cavalo","🐴","relincha e galopa"],["Peixe","🐠","nada na água"],["Pássaro","🐦","piu piu"],["Sapo","🐸","coax, coax"],["Borboleta","🦋","voa de flor em flor"]];
+function telaAnimais(){return cab("🦁 Animais","Toque num animal para ouvir!")+
+ `<div class="animais">${listaAnimais.map(a=>`<button class="item" onclick="contar('animais');falar('${a[0]}! ${a[2]}')"><span class="emoji">${a[1]}</span>${a[0]}</button>`).join("")}</div>`}
+const listaMusicas=[
+["🐸 O Sapo Não Lava o Pé","O sapo não lava o pé,\nnão lava porque não quer.\nEle mora lá na lagoa,\nnão lava o pé porque não quer.\nMas que chulé!"],
+["🦋 Borboletinha","Borboletinha tá na cozinha\nfazendo chocolate\npara a madrinha.\nPoti, poti, perna de pau,\nolho de vidro e nariz de pica-pau, pau, pau!"],
+["🙆 Cabeça, Ombro, Joelho e Pé","Cabeça, ombro, joelho e pé,\njoelho e pé.\nCabeça, ombro, joelho e pé,\njoelho e pé.\nOlhos, ouvidos, boca e nariz.\nCabeça, ombro, joelho e pé!"],
+["🎡 Ciranda, Cirandinha","Ciranda, cirandinha,\nvamos todos cirandar.\nVamos dar a meia-volta,\nvolta e meia vamos dar."],
+["⭐ Brilha, Brilha, Estrelinha","Brilha, brilha, estrelinha,\nquero ver você brilhar.\nLá no alto do céu,\ncomo um diamante no ar."]];
+function telaMusicas(){return cab("🎵 Músicas","Toque em cantar e cante junto!")+
+ listaMusicas.map((m,i)=>`<div class="musica"><h3>${m[0]}</h3><p>${m[1]}</p><button class="botao b-verde" onclick="contar('musicas');falar(listaMusicas[${i}][1].replace(/\\n/g,' '),true)">▶ Cantar</button> <button class="botao b-vermelho" onclick="speechSynthesis.cancel()">⏹ Parar</button></div>`).join("")}
+let corTinta="#ff4b3e",grossura=10,desenhando=false;
+function telaDesenhar(){return cab("🖍️ Desenhar","Desenhe com o dedo na folha branca!")+
+ `<canvas id="quadro" width="900" height="700"></canvas>
+ <div class="paleta">${["#ff4b3e","#ff8a1e","#ffc61a","#35c759","#1e9be0","#7b4fd3","#9c5a1e","#263238"].map(c=>`<button class="tinta ${c===corTinta?"sel":""}" style="background:${c}" onclick="corTinta='${c}';render();prepararQuadro()" aria-label="cor"></button>`).join("")}
+ ${[6,12,22].map(g=>`<button class="botao ${g===grossura?"b-amarelo":""}" onclick="grossura=${g};render();prepararQuadro()">${"●".repeat(g/6)}</button>`).join("")}</div>
+ <div class="fileira"><button class="botao b-vermelho" onclick="limparQuadro()">🗑 Limpar</button>
+ <button class="botao b-verde" onclick="salvarDesenho()">💾 Salvar desenho</button></div>`}
+function prepararQuadro(){const cv=$("#quadro");if(!cv)return;const ctx=cv.getContext("2d");ctx.lineCap="round";ctx.lineJoin="round";
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.onpointerdown=e=>{desenhando=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);ctx.strokeStyle=corTinta;ctx.lineWidth=grossura;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke()};
+ cv.onpointermove=e=>{if(!desenhando)return;const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(desenhando){desenhando=false;contar("desenho")}};}
+function limparQuadro(){const cv=$("#quadro");cv.getContext("2d").clearRect(0,0,cv.width,cv.height);falar("Folha limpinha! Pode desenhar de novo.")}
+function salvarDesenho(){const a=document.createElement("a");a.download="meu-desenho.png";a.href=$("#quadro").toDataURL("image/png");a.click();ganhar(2,"Desenho salvo! Você ganhou duas estrelas!")}
+let cartas=[],abertas=[],pares=0,jogadas=0,travaMem=false;
+function novoMemoria(){const em=["🐶","🐱","🦁","🐸","🦋","⭐"];cartas=[...em,...em].sort(()=>Math.random()-.5).map(e=>({e,aberta:false,certa:false}));abertas=[];pares=0;jogadas=0;travaMem=false}
+function telaMemoria(){if(!cartas.length)novoMemoria();
+ return cab("🧠 Jogo da Memória","Ache os pares iguais!")+
+ `<p class="sub">Pares: ${pares} de 6 · Jogadas: ${jogadas}</p>
+ <div class="memoria">${cartas.map((c,i)=>`<button class="carta ${c.certa?"certa":c.aberta?"aberta":""}" onclick="virarCarta(${i})">${c.aberta||c.certa?c.e:"❓"}</button>`).join("")}</div>
+ <div class="fileira"><button class="botao b-verde" onclick="novoMemoria();render();falar('Jogo novo! Ache os pares!')">🔄 Jogar de novo</button></div>`}
+function virarCarta(i){if(travaMem||cartas[i].aberta||cartas[i].certa)return;cartas[i].aberta=true;abertas.push(i);somBotao();render();
+ if(abertas.length===2){jogadas++;const[a,b]=abertas;abertas=[];
+  if(cartas[a].e===cartas[b].e){cartas[a].certa=cartas[b].certa=true;pares++;contar("memoria");ganhar(1);render();
+   if(pares===6)ganhar(5,"Parabéns! Você achou todos os pares e ganhou cinco estrelas!");else falar("Muito bem! Par igual!")}
+  else{travaMem=true;falar("Quase! Tenta de novo.");setTimeout(()=>{cartas[a].aberta=cartas[b].aberta=false;travaMem=false;render()},900)}}}
+let quiz=null,quizPontos=0,quizNum=0;
+function novaPergunta(){quizNum++;
+ const tipos=["cor","numero","forma","animal"];const t=tipos[Math.floor(Math.random()*tipos.length)];
+ if(t==="cor"){const c=listaCores[Math.floor(Math.random()*8)];const ops=[c,...listaCores.filter(x=>x!==c).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  quiz={q:"Qual é a cor "+c[0].toLowerCase()+"?",ops:ops.map(o=>({t:"",bg:o[1],certa:o===c})),dica:c[2]}}
+ else if(t==="numero"){const n=2+Math.floor(Math.random()*9);const ops=[n,...[n+1,n-1,n+2].map(x=>Math.max(1,x))].sort(()=>Math.random()-.5);
+  quiz={q:"Quantas estrelas tem aqui?",extra:estrelaSVG.repeat(n),ops:ops.map(o=>({t:o,certa:o===n})),dica:"Conte devagarinho: "+nomesNum[n]}}
+ else if(t==="forma"){const f=listaFormas[Math.floor(Math.random()*listaFormas.length)];const ops=[f,...listaFormas.filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  quiz={q:"Qual é o "+f[0].toLowerCase()+"?",ops:ops.map(o=>({svg:o[2],certa:o===f})),dica:f[1]}}
+ else{const a=listaAnimais[Math.floor(Math.random()*listaAnimais.length)];const ops=[a,...listaAnimais.filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  quiz={q:"Qual é o "+a[0].toLowerCase()+"?",ops:ops.map(o=>({t:o[1],certa:o===a})),dica:a[0]+", "+a[2]}}
+ quiz.respondeu=false}
+function telaQuiz(){if(!quiz){quizPontos=0;quizNum=0;novaPergunta()}
+ return cab("⭐ Quiz Divertido","Pergunta "+quizNum+" · Acertos: "+quizPontos)+
+ `<div class="painel"><div style="font-size:30px;font-weight:900">${quiz.q}</div>
+ ${quiz.extra?`<div class="objetos">${quiz.extra}</div>`:""}
+ <div class="fileira"><button class="botao b-amarelo" onclick="falar(quiz.q)">🔊 Ouvir pergunta</button></div>
+ <div class="opcoes">${quiz.ops.map((o,i)=>`<button class="opcao ${quiz.respondeu&&o.certa?"certa":quiz.respondeu===i?"errada":""}" ${o.bg?`style="background:${o.bg};min-height:96px"`:""} onclick="responder(${i})">${o.svg?`<svg viewBox="0 0 100 100" style="width:74px;height:74px">${o.svg}</svg>`:o.t}</button>`).join("")}</div>
+ ${quiz.respondeu!==false?`<div class="fileira"><button class="botao b-verde" onclick="novaPergunta();render();falar(quiz.q)">Próxima ➡</button></div>`:""}
+ </div>`}
+function responder(i){if(quiz.respondeu!==false)return;contar("quiz");
+ if(quiz.ops[i].certa){quiz.respondeu=true;quizPontos++;ganhar(2,"Isso aí! Você acertou e ganhou duas estrelas!")}
+ else{quiz.respondeu=i;falar("Quase! A resposta certa está verdinha. "+quiz.dica)}
+ render()}
+function telaInicio(){
+ return `<div class="hero">${mascoteSVG}<h1>Olá, amiguinho!</h1><p>Vamos aprender brincando? Toque num desenho!</p></div>
+ <div class="grade">${atividades.map(a=>`<button class="cartao ${a[2]}" onclick="ir('${a[0]}');falar('${a[1]}')">${icones[a[0]]}${a[1]}</button>`).join("")}</div>
+ <button class="instalar" id="btnInstalar">📲 Instalar aplicativo</button>
+ <p class="sub" style="margin-top:12px">⭐ Você já tem ${S.estrelas} estrelas!</p>`;
+}
+function render(){const telas={inicio:telaInicio,numeros:telaNumeros,cores:telaCores,formas:telaFormas,letras:telaLetras,animais:telaAnimais,musicas:telaMusicas,desenhar:telaDesenhar,memoria:telaMemoria,quiz:telaQuiz};
+ $("#app").innerHTML=(telas[telaAtual]||telaInicio)();
+ $("#estrelas").textContent="⭐ "+S.estrelas;$("#btnSom").textContent=S.som?"🔊":"🔇";
+ if(telaAtual==="desenhar")prepararQuadro();
+ const bi=$("#btnInstalar");if(bi)bi.onclick=instalar;
+ $("#nav").innerHTML=[["inicio","Início"],["numeros","Números"],["letras","Letras"],["desenhar","Desenhar"],["quiz","Quiz"]].map(n=>`<button onclick="ir('${n[0]}')" style="${telaAtual===n[0]?"color:var(--azul)":""}">${icones[n[0]]}${n[1]}</button>`).join("");
+}
+let promptInstalar=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e});
+async function instalar(){if(promptInstalar){promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null}
+ else falar("Para instalar, toque nos três pontinhos do navegador e escolha Adicionar à tela inicial.");alert("Para instalar: toque nos ⋮ do navegador e escolha “Adicionar à tela inicial” / “Instalar aplicativo”.")}
+$("#btnSom").onclick=()=>{S.som=!S.som;salvar();if(!S.som&&"speechSynthesis" in window)speechSynthesis.cancel();render();if(S.som)falar("Som ligado!")};
+let pinDigitado="";
+$("#btnPais").onclick=()=>{pinDigitado="";abrirPin()};
+function abrirPin(){$("#modal").className="modal aberto";
+ $("#modal").innerHTML=`<div class="caixa"><div style="font-size:52px">🔒</div><h2>Área dos Pais</h2>
+ <p>Digite o PIN de 4 números.<br>(PIN de demonstração: 1234)</p>
+ <div class="pontos">${"●".repeat(pinDigitado.length)}${"○".repeat(4-pinDigitado.length)}</div>
+ <div class="teclas">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(t=>t===""?"<span></span>":`<button class="tecla" onclick="teclaPin('${t}')">${t}</button>`).join("")}</div>
+ <div class="fileira"><button class="botao b-vermelho" onclick="fecharModal()">Fechar</button></div></div>`}
+function teclaPin(t){if(t==="⌫")pinDigitado=pinDigitado.slice(0,-1);else if(pinDigitado.length<4)pinDigitado+=t;
+ if(pinDigitado.length===4){if(pinDigitado===S.pin){abrirPais();return}pinDigitado="";alert("PIN errado. Tente de novo.");}
+ abrirPin()}
+function fecharModal(){$("#modal").className="modal";$("#modal").innerHTML=""}
+function fmtTempo(seg){const m=Math.floor(seg/60);return m<60?m+" min":Math.floor(m/60)+"h "+(m%60)+"min"}
+const nomesStats={numeros:"Números",cores:"Cores",formas:"Formas",letras:"Letras",animais:"Animais",musicas:"Músicas",desenho:"Desenhos",memoria:"Memória (pares)",quiz:"Quiz (respostas)"};
+function abrirPais(){$("#modal").innerHTML=`<div class="caixa"><div style="font-size:52px">👨‍👩‍👧</div><h2>Área dos Pais</h2>
+ <div class="linha"><span>⭐ Estrelas da criança</span><b>${S.estrelas}</b></div>
+ <div class="linha"><span>⏰ Uso hoje</span><b>${fmtTempo(S.usoHoje)}</b></div>
+ <div class="linha"><span>📅 Uso total</span><b>${fmtTempo(S.usoTotal)}</b></div>
+ ${Object.keys(nomesStats).map(k=>`<div class="linha"><span>${nomesStats[k]}</span><b>${S.stats[k]||0}</b></div>`).join("")}
+ <div class="linha"><span>🔊 Som e voz</span><button class="botao ${S.som?"b-verde":"b-vermelho"}" onclick="S.som=!S.som;salvar();render();abrirPais()">${S.som?"Ligado":"Desligado"}</button></div>
+ <p style="text-align:left;font-weight:700">Trocar PIN (4 números):</p>
+ <input type="text" id="novoPin" inputmode="numeric" maxlength="4" placeholder="Novo PIN">
+ <div class="fileira"><button class="botao" onclick="trocarPin()">Salvar PIN</button>
+ <button class="botao b-verde" onclick="backup()">💾 Backup</button>
+ <button class="botao b-laranja" onclick="document.getElementById('arqBackup').click()">📂 Restaurar</button>
+ <input type="file" id="arqBackup" accept=".json" style="display:none" onchange="restaurar(this)">
+ <button class="botao b-vermelho" onclick="zerar()">Zerar progresso</button>
+ <button class="botao" onclick="fecharModal()">Fechar</button></div>
+ <p>Dados guardados só neste aparelho. Sem anúncios e sem pedir permissão ao abrir.</p></div>`}
+function trocarPin(){const v=$("#novoPin").value.trim();if(!/^\d{4}$/.test(v)){alert("Digite 4 números.");return}S.pin=v;salvar();alert("PIN trocado!")}
+function backup(){const a=document.createElement("a");a.download="turminha-divertida-backup.json";a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.click()}
+function restaurar(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);S=Object.assign({},padrao,d);S.stats=Object.assign({},padrao.stats,d.stats||{});salvar();render();abrirPais();alert("Backup restaurado!")}catch(e){alert("Arquivo inválido.")}})}
+function zerar(){if(!confirm("Zerar estrelas e progresso?"))return;const pin=S.pin,som=S.som;S=JSON.parse(JSON.stringify(padrao));S.pin=pin;S.som=som;salvar();render();abrirPais()}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
