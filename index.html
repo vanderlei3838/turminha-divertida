@@ -162,19 +162,17 @@ try{S=Object.assign({},padrao,JSON.parse(localStorage.getItem("turminha-divertid
 if(S.dia!==new Date().toDateString()){S.dia=new Date().toDateString();S.usoHoje=0}
 function salvar(){try{localStorage.setItem("turminha-divertida",JSON.stringify(S))}catch(e){}}
 setInterval(()=>{S.usoHoje+=10;S.usoTotal+=10;salvar()},10000);
-/* Voz animada gravada (assets/audio/*.mp3); speechSynthesis só como reserva */
+/* Voz infantil animada gravada (assets/audio/*.mp3?v=3); sem voz do aparelho */
 let audioAtual=null;
-function tocar(nome,reserva){
+function tocar(nome){
   if(!S.som)return;
   pararAudio();
-  const a=new Audio("assets/audio/"+nome+".mp3");
+  const a=new Audio("assets/audio/"+nome+".mp3?v=3");
   audioAtual=a;
-  a.play().catch(()=>{if(reserva)falarReserva(reserva)});
-  a.onerror=()=>{if(reserva)falarReserva(reserva)};
+  a.play().catch(()=>{});
 }
-function pararAudio(){if(audioAtual){audioAtual.pause();audioAtual=null}if("speechSynthesis" in window)speechSynthesis.cancel()}
-function falarReserva(t){if(!S.som||!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=1.02;u.pitch=1.25;const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
-function elogiar(){tocar("elogio"+(1+Math.floor(Math.random()*6)),"Muito bem! Você conseguiu!")}
+function pararAudio(){if(audioAtual){audioAtual.pause();audioAtual=null}}
+function elogiar(){tocar("elogio"+(1+Math.floor(Math.random()*6)))}
 function somBotao(){if(!S.som)return;try{const c=somBotao.c||(somBotao.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(940,c.currentTime+.12);g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.2);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22)}catch(e){}}
 function confete(){const cores=["#FF6B6B","#FFA62B","#FFD93D","#4ECB71","#2EC4B6","#4D96FF","#9B5DE5"];
  for(let i=0;i<42;i++){const d=document.createElement("div");d.className="confete";const t=7+Math.random()*8;
@@ -325,19 +323,19 @@ let quiz=null,quizPontos=0,quizNum=0;
 function novaPergunta(){quizNum++;
  const tipos=["cor","numero","forma","animal"];const t=tipos[Math.floor(Math.random()*tipos.length)];
  if(t==="cor"){const c=listaCores[Math.floor(Math.random()*8)];const ops=[c,...listaCores.filter(x=>x!==c).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-  quiz={q:"Qual é a cor "+c[0].toLowerCase()+"?",ops:ops.map(o=>({t:"",bg:o[2],certa:o===c})),clip:"cor-"+c[1]}}
+  quiz={q:"Qual é a cor "+c[0].toLowerCase()+"?",ops:ops.map(o=>({t:"",bg:o[2],certa:o===c})),clip:"cor-"+c[1],pergunta:"quiz-pergunta-cor-"+c[1]}}
  else if(t==="numero"){const n=2+Math.floor(Math.random()*9);const ops=[n,...[n+1,n-1,n+2].map(x=>Math.max(1,x))].sort(()=>Math.random()-.5);
-  quiz={q:"Quantas estrelas tem aqui?",extra:estrelaSVG.repeat(n),ops:ops.map(o=>({t:o,certa:o===n})),clip:"num-"+n}}
+  quiz={q:"Quantas estrelas tem aqui?",extra:estrelaSVG.repeat(n),ops:ops.map(o=>({t:o,certa:o===n})),clip:"num-"+n,pergunta:"quiz-pergunta-numero"}}
  else if(t==="forma"){const f=listaFormas[Math.floor(Math.random()*listaFormas.length)];const ops=[f,...listaFormas.filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-  quiz={q:"Qual é o "+f[0].toLowerCase()+"?",ops:ops.map(o=>({svg:o[2],certa:o===f})),clip:"forma-"+f[1]}}
+  quiz={q:"Qual é o "+f[0].toLowerCase()+"?",ops:ops.map(o=>({svg:o[2],certa:o===f})),clip:"forma-"+f[1],pergunta:"quiz-pergunta-forma-"+f[1]}}
  else{const a=listaAnimais[Math.floor(Math.random()*listaAnimais.length)];const ops=[a,...listaAnimais.filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-  quiz={q:"Qual é o "+a[0].toLowerCase()+"?",ops:ops.map(o=>({t:o[2],certa:o===a})),clip:"animal-"+a[1]}}
+  quiz={q:"Qual é o "+a[0].toLowerCase()+"?",ops:ops.map(o=>({t:o[2],certa:o===a})),clip:"animal-"+a[1],pergunta:"quiz-pergunta-animal-"+a[1]}}
  quiz.respondeu=false}
 function telaQuiz(){if(!quiz){quizPontos=0;quizNum=0;novaPergunta()}
  return cab("⭐ Quiz Divertido","Pergunta "+quizNum+" · Acertos: "+quizPontos)+
  `<div class="painel"><div style="font-size:32px;font-weight:900">${quiz.q}</div>
  ${quiz.extra?`<div class="objetos">${quiz.extra}</div>`:""}
- <div class="fileira"><button class="botao b-amarelo" onclick="falarReserva(quiz.q)">🔊 Ouvir pergunta</button></div>
+ <div class="fileira"><button class="botao b-amarelo" onclick="tocar(quiz.pergunta)">🔊 Ouvir pergunta</button></div>
  <div class="opcoes">${quiz.ops.map((o,i)=>`<button class="opcao ${quiz.respondeu&&o.certa?"certa":quiz.respondeu===i?"errada":""}" ${o.bg?`style="background:${o.bg};min-height:100px;border-color:#fff"`:""} onclick="responder(${i})">${o.svg?`<svg viewBox="0 0 100 100" style="width:78px;height:78px">${o.svg}</svg>`:o.t}</button>`).join("")}</div>
  ${quiz.respondeu!==false?`<div class="fileira"><button class="botao b-verde" onclick="novaPergunta();render()">Próxima ➡</button></div>`:""}
  </div>`}
@@ -359,7 +357,7 @@ function telaSemana(){const hoje=(new Date().getDay()+6)%7;
  return cab("📅 Dias da Semana","Hoje está com borda amarela!")+
  `<div class="dias">${listaDias.map((d,i)=>`<button class="item dia" style="${i===hoje?"border-color:#FFD93D;outline:4px solid #FFD93D":""}" onclick="contar('semana');tocar('dia-${d[1]}')"><span class="emoji">${d[2]}</span><span>${d[0]}${i===hoje?"<br>⭐ hoje!":""}</span></button>`).join("")}</div>
  <h2 class="titulo" style="font-size:28px">Minha Rotina</h2>
- <div class="rotina">${[["🌅","Manhã","acordar e tomar café"],["☀️","Tarde","brincar e aprender"],["🌙","Noite","banho, história e dormir"]].map(r=>`<button class="item" onclick="falarReserva('${r[1]}! Hora de ${r[2]}!')"><span class="emoji">${r[0]}</span>${r[1]}<br><small>${r[2]}</small></button>`).join("")}</div>`}
+ <div class="rotina">${[["🌅","Manhã","acordar e tomar café","rotina-manha"],["☀️","Tarde","brincar e aprender","rotina-tarde"],["🌙","Noite","banho, história e dormir","rotina-noite"]].map(r=>`<button class="item" onclick="tocar('${r[3]}')"><span class="emoji">${r[0]}</span>${r[1]}<br><small>${r[2]}</small></button>`).join("")}</div>`}
 function caraEmocao(tipo){
  const bocas={feliz:'<path d="M32 60 Q50 80 68 60" stroke="#274156" stroke-width="5" fill="none" stroke-linecap="round"/>',
  triste:'<path d="M32 72 Q50 56 68 72" stroke="#274156" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 52 q-6 10 0 14 q6-4 0-14" fill="#4D96FF"/>',
@@ -537,7 +535,7 @@ function backup(){const a=document.createElement("a");a.download="turminha-diver
 function restaurar(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);S=Object.assign({},padrao,d);S.stats=d.stats||{};salvar();render();abrirPais();alert("Backup restaurado!")}catch(e){alert("Arquivo inválido.")}})}
 function zerar(){if(!confirm("Zerar estrelas e progresso?"))return;const pin=S.pin,som=S.som,nome=S.nome;S=JSON.parse(JSON.stringify(padrao));S.pin=pin;S.som=som;S.nome=nome;salvar();render();abrirPais()}
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
 </script>
 </body>
 </html>
